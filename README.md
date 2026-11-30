@@ -22,9 +22,15 @@ FAQ and contact on one page.
 
 The "Book your $25 assessment" form needs a form service to deliver requests to an inbox.
 
-1. Whoever owns the inbox signs up at a form service such as Formspree and creates a form.
-2. Copy the form address it gives you (it looks like `https://formspree.io/f/abcdwxyz`).
-3. In `index.html`, find `var FORM_ENDPOINT = "";` and paste the address between the quotes.
+It uses Web3Forms (free up to about 250 submissions a month, no server needed).
+
+1. Jeff goes to web3forms.com, enters chop.fitness.co@gmail.com and clicks **Create Access Key**.
+   Web3Forms emails the access key to that inbox (it looks like `a1b2c3d4-e5f6-7890-abcd-ef1234567890`).
+2. In `index.html`, find `var WEB3FORMS_ACCESS_KEY = "";` and paste the key between the quotes.
+3. Send a test request from the live site and check the inbox (and its spam folder).
+
+Requests arrive with the subject "$25 assessment request from (name)". When the visitor gave an
+email address, replying to the message goes straight to them.
 
 Until that is done, the form opens the visitor's email app with their answers filled in.
 
