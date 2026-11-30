@@ -7,6 +7,7 @@ FAQ and contact on one page.
 ## Files
 
 - `index.html`: the whole page (content, styles and script in one file)
+- `privacy.html`: the privacy policy (linked from the footer and the cookie banner)
 - `assets/`: logo, photos and the social preview image (`social.jpg`)
 - `robots.txt` and `sitemap.xml`: for search engines, written for chop-fitness.com
 - `.nojekyll`: tells GitHub Pages to serve the files as they are
