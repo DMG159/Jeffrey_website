@@ -617,7 +617,6 @@ footer a:hover{color:#fff}
         </div>
         <div class="field"><label for="f-message">Your goal and best day/time <span>(optional)</span></label><textarea id="f-message" name="message" rows="3"></textarea></div>
         <div class="hp" aria-hidden="true"><label>Leave this empty<input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
-        <input type="hidden" name="_subject" value="New $25 assessment request (website)">
         <p class="note">This isn't a confirmed appointment. Jeff will call or text you to lock in a time.</p>
         <button class="btn btn-primary" type="submit">Request my assessment</button>
         <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
@@ -876,13 +875,15 @@ footer a:hover{color:#fff}
 
 <script>
 /* ------------------------------------------------------------------
-   ASSESSMENT FORM SETTINGS
-   Paste the form address from your form service (for example Formspree:
-   "https://formspree.io/f/abcdwxyz") between the quotes below.
+   ASSESSMENT FORM SETTINGS (Web3Forms)
+   Paste the Web3Forms access key (it looks like
+   "a1b2c3d4-e5f6-7890-abcd-ef1234567890") between the quotes below.
+   Requests are then emailed to the address the key was created with.
+   The key is safe to have in the page: it can only send to that inbox.
    While it is empty, the form opens the visitor's email app instead,
    with their answers already filled in.
 ------------------------------------------------------------------- */
-var FORM_ENDPOINT = "";
+var WEB3FORMS_ACCESS_KEY = "";
 var CONTACT_EMAIL = "chop.fitness.co@gmail.com";
 
 /* ------------------------------------------------------------------
@@ -1110,7 +1111,7 @@ var PAYMENT_LINKS = {
     var data = new FormData(form);
     if (data.get('_gotcha')) return;
 
-    if (!FORM_ENDPOINT) {
+    if (!WEB3FORMS_ACCESS_KEY) {
       var body = 'Name: ' + data.get('name') + '\nEmail or phone: ' + data.get('contact') +
         '\nGoal and best day/time: ' + (data.get('message') || '-');
       sendEvent('assessment_email_opened', { form_id: 'assessment' });
@@ -1121,8 +1122,14 @@ var PAYMENT_LINKS = {
 
     var btn = form.querySelector('button[type=submit]');
     btn.disabled = true; btn.textContent = 'Sending…';
-    fetch(FORM_ENDPOINT, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
-      .then(function (r) { if (!r.ok) throw new Error(r.status); })
+    data.delete('_gotcha');
+    data.append('access_key', WEB3FORMS_ACCESS_KEY);
+    data.append('subject', '$25 assessment request from ' + data.get('name'));
+    data.append('from_name', 'Chop Fitness website');
+    var contact = String(data.get('contact') || '');
+    if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact.trim())) data.append('replyto', contact.trim());
+    fetch('https://api.web3forms.com/submit', { method: 'POST', body: data, headers: { Accept: 'application/json' } })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || !j.success) throw new Error(r.status); }); })
       .then(function () {
         form.reset();
         sendEvent('generate_lead', { form_id: 'assessment', currency: 'USD', value: 25 });
