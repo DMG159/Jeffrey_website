@@ -22,7 +22,7 @@ FAQ and contact on one page.
 
 ## Turn on the booking form
 
-The "Book your $25 assessment" form needs a form service to deliver requests to an inbox.
+The "Book your free consultation" form needs a form service to deliver requests to an inbox.
 
 It uses Web3Forms (free up to about 250 submissions a month, no server needed).
 
@@ -31,7 +31,7 @@ It uses Web3Forms (free up to about 250 submissions a month, no server needed).
 2. In `index.html`, find `var WEB3FORMS_ACCESS_KEY = "";` and paste the key between the quotes.
 3. Send a test request from the live site and check the inbox (and its spam folder).
 
-Requests arrive with the subject "$25 assessment request from (name)". When the visitor gave an
+Requests arrive with the subject "Free consultation request from (name)". When the visitor gave an
 email address, replying to the message goes straight to them.
 
 Until that is done, the form opens the visitor's email app with their answers filled in.
@@ -54,11 +54,11 @@ and each link is pasted into `index.html`.
    | We come to you, 30 sessions | $5,400 | One-off |
    | Online coaching, monthly | $147 | Recurring, every month |
    | Online coaching, yearly | $1,470 | Recurring, every year |
-   | $25 assessment | $25 | One-off |
+   | First training session | $60 | One-off |
 
 2. For each product, click **Create payment link**. In the link's options:
    - Turn on **Collect customers' phone numbers**, so Jeff can text to schedule.
-   - Optionally turn on **Allow promotion codes**, for the $25 assessment credit and the
+   - Optionally turn on **Allow promotion codes**, for the
      10% referral discount (make the codes under **Product catalog > Coupons**).
 3. Copy each link (it looks like `https://buy.stripe.com/abc123`).
 4. In `index.html`, find `var PAYMENT_LINKS` and paste each link between the quotes on its line.
@@ -85,7 +85,7 @@ While the ID is empty there is no analytics and no cookie banner. Once it is set
 - The booking form sends these events:
   - `form_start`: the visitor starts filling in the form
   - `generate_lead`: the request was sent (only once the form service is set up)
-  - `assessment_email_opened`: the form opened the visitor's email app instead
+  - `consultation_email_opened`: the form opened the visitor's email app instead
   - `form_error`: sending failed
 - In GA4, mark `generate_lead` as a key event (Admin > Events) to count booking requests
   as conversions.
