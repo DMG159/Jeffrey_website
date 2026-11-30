@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Personal Trainer in Boulder &amp; Louisville, CO | Chop Fitness</title>
-<meta name="description" content="Personal trainer in Boulder &amp; Louisville, CO. One-on-one training in our studios, at your home or trailhead, or online. Book a $25 assessment.">
+<meta name="description" content="Personal trainer in Boulder &amp; Louisville, CO. One-on-one training in our studios, at your home or trailhead, or online. Book a free consultation.">
 <link rel="canonical" href="https://chop-fitness.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Chop Fitness">
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://chop-fitness.com/">
 <meta property="og:title" content="Personal Trainer in Boulder &amp; Louisville, CO | Chop Fitness">
-<meta property="og:description" content="Personal trainer in Boulder &amp; Louisville, CO. One-on-one training in our studios, at your home or trailhead, or online. Book a $25 assessment.">
+<meta property="og:description" content="Personal trainer in Boulder &amp; Louisville, CO. One-on-one training in our studios, at your home or trailhead, or online. Book a free consultation.">
 <meta property="og:image" content="https://chop-fitness.com/assets/social.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Two hikers on a mountain trail toward snowy peaks">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Personal Trainer in Boulder &amp; Louisville, CO | Chop Fitness">
-<meta name="twitter:description" content="Personal trainer in Boulder &amp; Louisville, CO. One-on-one training in our studios, at your home or trailhead, or online. Book a $25 assessment.">
+<meta name="twitter:description" content="Personal trainer in Boulder &amp; Louisville, CO. One-on-one training in our studios, at your home or trailhead, or online. Book a free consultation.">
 <meta name="twitter:image" content="https://chop-fitness.com/assets/social.jpg">
 <meta name="theme-color" content="#16312a">
 <link rel="icon" type="image/png" href="assets/favicon.png">
@@ -129,6 +129,7 @@ ul{margin:0;padding:0;list-style:none}
 .pay-note{font-size:14px;color:var(--muted);margin-top:10px}
 .pay-now{margin-top:18px;padding-top:16px;border-top:1px solid var(--border);font-size:15px;color:var(--muted)}
 .pay-now span{display:block;margin-bottom:10px}
+.pay-first{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
 .save{display:inline-block;background:var(--sage-soft);color:var(--pine);font-weight:700;font-size:13px;padding:3px 8px;border-radius:999px;white-space:nowrap}
 .know{margin-top:36px;padding-top:28px;border-top:1px solid var(--border);display:grid;grid-template-columns:1fr auto;gap:24px 40px;align-items:center}
 .know h3{font-size:20px;font-weight:700;margin-bottom:12px}
@@ -342,7 +343,7 @@ footer a:hover{color:#fff}
       <a href="#contact">Contact</a>
     </nav>
     <div class="header-actions">
-      <a class="btn btn-ghost btn-sm" href="#contact">Book $25 assessment</a>
+      <a class="btn btn-ghost btn-sm" href="#contact">Book a free call</a>
     </div>
   </div>
 </header>
@@ -357,7 +358,7 @@ footer a:hover{color:#fff}
       <h1>Personal training in Boulder &amp; Louisville, CO</h1>
       <p class="lead">One-on-one coaching in our studios, in your home or at the trailhead, or online. Injury-aware, no contracts.</p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="#contact">Book your $25 assessment</a>
+        <a class="btn btn-primary" href="#contact">Book your free consultation</a>
         <a class="btn btn-ghost" href="#pricing">See prices</a>
       </div>
     </div>
@@ -448,12 +449,13 @@ footer a:hover{color:#fff}
         <ul>
           <li>No contracts. Sessions come in blocks of 10, 20, or 30.</li>
           <li>Every session is 60 minutes. Blocks are good for 12 months.</li>
-          <li>Try it first with a $25 assessment. The $25 comes off your first purchase.</li>
+          <li>Start with a free 15&ndash;20 minute phone call. Your first session is then $60.</li>
           <li>Referred by a member? 10% off a 10-session block, for first-time customers.</li>
         </ul>
       </div>
       <div class="side" id="old-checkout">
-        <small class="pay-note">Payments are handled securely by Stripe. The $25 assessment fee comes off your first package: ask Jeff for your code.</small>
+        <div class="pay-first" data-pay="first-session" hidden><small>Had your free call? Your first session is $60.</small></div>
+        <small class="pay-note">Payments are handled securely by Stripe.</small>
       </div>
     </div>
   </div>
@@ -601,22 +603,21 @@ footer a:hover{color:#fff}
   <div class="wrap">
     <div class="section-head" id="contact">
       <h2 id="contact-h">Contact</h2>
-      <p>Book a $25 assessment, or just call, text or email with a question.</p>
+      <p>Book a free 15&ndash;20 minute phone consultation, or just call, text or email with a question.</p>
     </div>
     <div class="contact-grid">
       <form class="panel" id="assessment-form" novalidate>
-        <h3>Book your $25 assessment</h3>
-        <p class="sub">Applied toward your first plan if you join.</p>
+        <h3>Book your free consultation</h3>
+        <p class="sub">A 15&ndash;20 minute phone call about your goals and how we can help. No cost, no pressure.</p>
         <div class="row2">
           <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
           <div class="field"><label for="f-contact">Email or phone</label><input id="f-contact" name="contact" required></div>
         </div>
-        <div class="field"><label for="f-message">Your goal and best day/time <span>(optional)</span></label><textarea id="f-message" name="message" rows="3"></textarea></div>
+        <div class="field"><label for="f-message">Your goal and best time to call <span>(optional)</span></label><textarea id="f-message" name="message" rows="3"></textarea></div>
         <div class="hp" aria-hidden="true"><label>Leave this empty<input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
-        <p class="note">This isn't a confirmed appointment. Jeff will call or text you to lock in a time.</p>
-        <button class="btn btn-primary" type="submit">Request my assessment</button>
+        <p class="note">Jeff will call or text you to set up a time for your call.</p>
+        <button class="btn btn-primary" type="submit">Request my free call</button>
         <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
-        <p class="pay-now" data-pay="assessment" hidden>Want to skip the back and forth? <span>Pay the $25 now and Jeff will reach out to schedule.</span></p>
       </form>
 
       <div class="reach">
@@ -670,7 +671,7 @@ footer a:hover{color:#fff}
 
 <nav class="quickbar" aria-label="Quick actions">
   <a href="tel:+16095581000"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.920v3a2 2 0 0 1-2.180 2 19.800 19.800 0 0 1-8.630-3.070 19.500 19.500 0 0 1-6-6A19.800 19.800 0 0 1 2.120 4.180 2 2 0 0 1 4.110 2h3a2 2 0 0 1 2 1.720c.130.960.360 1.900.700 2.810a2 2 0 0 1-.450 2.110L8.090 9.910a16 16 0 0 0 6 6l1.270-1.270a2 2 0 0 1 2.110-.450c.910.340 1.850.570 2.810.700A2 2 0 0 1 22 16.920Z"/></svg>Call</a>
-  <a class="primary" href="#contact">Book assessment</a>
+  <a class="primary" href="#contact">Book free call</a>
 </nav>
 
 <script type="application/ld+json">
@@ -727,8 +728,14 @@ footer a:hover{color:#fff}
     "itemListElement": [
      {
       "@type": "Offer",
-      "name": "Assessment",
-      "price": "25",
+      "name": "Free phone consultation (15-20 minutes)",
+      "price": "0",
+      "priceCurrency": "USD"
+     },
+     {
+      "@type": "Offer",
+      "name": "First personal training session",
+      "price": "60",
       "priceCurrency": "USD"
      },
      {
@@ -871,7 +878,7 @@ footer a:hover{color:#fff}
 
 <script>
 /* ------------------------------------------------------------------
-   ASSESSMENT FORM SETTINGS (Web3Forms)
+   CONSULTATION FORM SETTINGS (Web3Forms)
    Paste the Web3Forms access key (it looks like
    "a1b2c3d4-e5f6-7890-abcd-ef1234567890") between the quotes below.
    Requests are then emailed to the address the key was created with.
@@ -907,7 +914,7 @@ var PAYMENT_LINKS = {
   "home-30": "https://buy.stripe.com/5kQ00cb9f1pPavO4x92wU05",        // We come to you, 30 sessions, $5,400
   "online-monthly": "https://buy.stripe.com/bJeeV6917d8x7jCd3F2wU06", // Online coaching, $147 a month (subscription)
   "online-yearly": "https://buy.stripe.com/cNi14ga5b4C1cDWe7J2wU07",  // Online coaching, $1,470 a year (subscription)
-  "assessment": "https://buy.stripe.com/7sY5kw6SZ3xX8nG5Bd2wU08"      // $25 assessment
+  "first-session": ""                                                  // $60 first training session (one-off)
 };
 
 (function () {
@@ -1062,32 +1069,27 @@ var PAYMENT_LINKS = {
   }
 
   // Stripe payment links: add a Buy button to each item that has a link
-  var anyPay = false;
   document.querySelectorAll('[data-pay]').forEach(function (el) {
     var key = el.getAttribute('data-pay');
     var url = PAYMENT_LINKS[key];
     if (!url || !/^https:\/\/(buy\.stripe\.com|checkout\.stripe\.com)\//.test(url)) return;
-    anyPay = true;
     var priceEl = el.querySelector('.amt b');
-    var value = key === 'assessment' ? 25 : priceEl ? Number(priceEl.textContent.replace(/[^0-9.]/g, '')) : 0;
-    var label = key === 'assessment' ? '$25 assessment' : (el.closest('.way').querySelector('h3').textContent + ', ' + el.querySelector('.what b').textContent);
+    var value = key === 'first-session' ? 60 : priceEl ? Number(priceEl.textContent.replace(/[^0-9.]/g, '')) : 0;
+    var label = key === 'first-session' ? 'First training session' : (el.closest('.way').querySelector('h3').textContent + ', ' + el.querySelector('.what b').textContent);
     var a = document.createElement('a');
-    a.className = key === 'assessment' ? 'btn btn-outline' : 'btn btn-primary buy';
+    a.className = key === 'first-session' ? 'btn btn-outline btn-sm' : 'btn btn-primary buy';
     a.href = url;
-    a.textContent = key === 'assessment' ? 'Pay $25 now' : 'Buy';
-    if (key !== 'assessment') a.setAttribute('aria-label', 'Buy ' + label + ' for $' + value.toLocaleString('en-US'));
+    a.textContent = key === 'first-session' ? 'Pay $60' : 'Buy';
+    if (key === 'first-session') a.setAttribute('aria-label', 'Pay $60 for your first training session');
+    else a.setAttribute('aria-label', 'Buy ' + label + ' for $' + value.toLocaleString('en-US'));
     a.addEventListener('click', function () {
       sendEvent('begin_checkout', { currency: 'USD', value: value, items: [{ item_id: key, item_name: label, price: value, quantity: 1 }] });
     });
     (el.querySelector('.amt') || el).appendChild(a);
     el.hidden = false;
   });
-  if (anyPay) {
-    var old = document.getElementById('old-checkout');
-    if (old) old.innerHTML = '<small class="pay-note">Payments are handled securely by Stripe. The $25 assessment fee comes off your first package: ask Jeff for your code.</small>';
-  }
 
-  // Assessment form
+  // Consultation form
   var form = document.getElementById('assessment-form');
   var status = document.getElementById('form-status');
   function show(kind, html) { status.className = 'form-status ' + kind; status.innerHTML = html; }
@@ -1097,7 +1099,7 @@ var PAYMENT_LINKS = {
   var started = false;
   form.addEventListener('focusin', function () {
     if (started) return; started = true;
-    sendEvent('form_start', { form_id: 'assessment' });
+    sendEvent('form_start', { form_id: 'consultation' });
   });
 
   form.addEventListener('submit', function (ev) {
@@ -1108,9 +1110,9 @@ var PAYMENT_LINKS = {
 
     if (!WEB3FORMS_ACCESS_KEY) {
       var body = 'Name: ' + data.get('name') + '\nEmail or phone: ' + data.get('contact') +
-        '\nGoal and best day/time: ' + (data.get('message') || '-');
-      sendEvent('assessment_email_opened', { form_id: 'assessment' });
-      window.location.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent('$25 assessment request') + '&body=' + encodeURIComponent(body);
+        '\nGoal and best time to call: ' + (data.get('message') || '-');
+      sendEvent('consultation_email_opened', { form_id: 'consultation' });
+      window.location.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent('Free consultation request') + '&body=' + encodeURIComponent(body);
       show('ok', 'Your email app should open with your request ready to send. If it does not, ' + fallback.charAt(0).toLowerCase() + fallback.slice(1));
       return;
     }
@@ -1119,7 +1121,7 @@ var PAYMENT_LINKS = {
     btn.disabled = true; btn.textContent = 'Sending…';
     data.delete('_gotcha');
     data.append('access_key', WEB3FORMS_ACCESS_KEY);
-    data.append('subject', '$25 assessment request from ' + data.get('name'));
+    data.append('subject', 'Free consultation request from ' + data.get('name'));
     data.append('from_name', 'Chop Fitness website');
     var contact = String(data.get('contact') || '');
     if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact.trim())) data.append('replyto', contact.trim());
@@ -1127,14 +1129,14 @@ var PAYMENT_LINKS = {
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || !j.success) throw new Error(r.status); }); })
       .then(function () {
         form.reset();
-        sendEvent('generate_lead', { form_id: 'assessment', currency: 'USD', value: 25 });
-        show('ok', 'Thanks, your request is in. Jeff will call or text you to lock in a time.');
+        sendEvent('generate_lead', { form_id: 'consultation' });
+        show('ok', 'Thanks, your request is in. Jeff will call or text you to set up your free call.');
         btn.textContent = 'Request sent';
       })
       .catch(function () {
-        sendEvent('form_error', { form_id: 'assessment' });
+        sendEvent('form_error', { form_id: 'consultation' });
         show('err', 'Sorry, that did not send. ' + fallback);
-        btn.disabled = false; btn.textContent = 'Request my assessment';
+        btn.disabled = false; btn.textContent = 'Request my free call';
       });
   });
 })();
