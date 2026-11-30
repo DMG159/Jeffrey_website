@@ -455,8 +455,7 @@ footer a:hover{color:#fff}
         </ul>
       </div>
       <div class="side" id="old-checkout">
-        <a class="btn btn-outline" href="https://chop-fitness.com/pricing#build-your-plan">Buy a plan</a>
-        <small>Secure checkout opens on chop-fitness.com.</small>
+        <small class="pay-note">Payments are handled securely by Stripe. The $25 assessment fee comes off your first package: ask Jeff for your code.</small>
       </div>
     </div>
   </div>
@@ -579,7 +578,6 @@ footer a:hover{color:#fff}
         </div>
         <div class="car-meta">
           <span>Individual results vary.</span>
-          <a href="https://chop-fitness.com/testimonials">Read the full stories</a>
         </div>
       </div>
     </div>
@@ -900,8 +898,7 @@ var GA_MEASUREMENT_ID = "G-P54W34P5LX";
    In Stripe, create a Payment Link for each item and paste its address
    (it looks like "https://buy.stripe.com/abc123") between the quotes.
    A "Buy" button appears next to an item only once its link is filled
-   in. While every link is empty, the page keeps the old "Buy a plan"
-   button that goes to chop-fitness.com.
+   in.
 ------------------------------------------------------------------- */
 var PAYMENT_LINKS = {
   "studio-10": "https://buy.stripe.com/8x2dR2gtz2tTeM4bZB2wU00",      // In the studio, 10 sessions, $2,000

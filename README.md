@@ -63,8 +63,7 @@ and each link is pasted into `index.html`.
 3. Copy each link (it looks like `https://buy.stripe.com/abc123`).
 4. In `index.html`, find `var PAYMENT_LINKS` and paste each link between the quotes on its line.
 
-A "Buy" button appears next to each price whose link is filled in. Once any link is set, the old
-"Buy a plan" button (which goes to chop-fitness.com) is replaced with a short Stripe note.
+A "Buy" button appears next to each price whose link is filled in.
 Clients on a subscription can cancel through the link in their Stripe receipt emails
 (turn on the **Customer portal** under **Settings > Billing**).
 
@@ -91,14 +90,12 @@ While the ID is empty there is no analytics and no cookie banner. Once it is set
 - In GA4, mark `generate_lead` as a key event (Admin > Events) to count booking requests
   as conversions.
 
-The privacy policy on chop-fitness.com should mention Google Analytics.
+## Pages on the current chop-fitness.com
 
-## Things that still live on chop-fitness.com
-
-Checkout ("Buy a plan"), the full member stories, and the privacy policy and terms
-link to the current site. The Chop Method page and group programs are not linked.
-Moving this page onto chop-fitness.com replaces the current site, so those pages need
-a new home first.
+Nothing on this site links to the current chop-fitness.com any more: checkout uses Stripe,
+and the privacy policy and terms are `privacy.html` and `terms.html`. The current site's
+Chop Method page, member stories and group programs are not carried over, so they go away
+when this site replaces it.
 
 ## Going live on chop-fitness.com
 
