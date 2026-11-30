@@ -1,7 +1,7 @@
 # Jeffrey_website
 
 Single-page website for Chop Fitness (personal training in Boulder and Louisville, Colorado).
-It is a preview rebuild of chop-fitness.com that puts prices, locations, hours, trainers,
+It is the chop-fitness.com website. It puts prices, locations, hours, trainers,
 FAQ and contact on one page.
 
 ## Files
@@ -97,18 +97,13 @@ and the privacy policy and terms are `privacy.html` and `terms.html`. The curren
 Chop Method page, member stories and group programs are not carried over, so they go away
 when this site replaces it.
 
-## Going live on chop-fitness.com
+## Live on chop-fitness.com
 
-The canonical address, social preview tags, structured data, `robots.txt` and
-`sitemap.xml` already use `https://chop-fitness.com/`. To launch:
+The site is live at `https://chop-fitness.com/`, served by GitHub Pages (the `CNAME` file holds
+the domain). `www`, plain `http` and the old github.io address all redirect there.
+Search engines may list it: there is no `noindex` tag on any page.
 
-1. Remove the `<meta name="robots" content="noindex">` line near the top of `index.html`.
-   It keeps search engines from listing this preview next to the current site.
-2. In **Settings > Pages > Custom domain**, enter `chop-fitness.com` and save, then tick
-   **Enforce HTTPS** once it is offered.
-3. At the domain registrar, point the DNS at GitHub Pages as GitHub's custom domain guide
-   describes.
-4. Submit `https://chop-fitness.com/sitemap.xml` in Google Search Console.
+Follow-up outside the code:
 
-Until step 2, social previews of the github.io link show no image, because the image
-address points at chop-fitness.com.
+- Submit `https://chop-fitness.com/sitemap.xml` in Google Search Console.
+- In Google Analytics, set the web data stream's address to `https://chop-fitness.com`.
